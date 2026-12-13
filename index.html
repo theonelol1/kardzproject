@@ -336,6 +336,26 @@
                 0 0 0 1px rgba(255,215,0,.3);
         }
 
+        .insta-btn {
+            margin: 10px auto 0;
+            text-transform: none;
+            gap: 8px;
+        }
+
+        .insta-btn i {
+            font-size: .95rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .insta-btn span {
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+        }
+
         /* SECTION HEADINGS */
 
         .section-label {
@@ -546,68 +566,6 @@
             background-color: rgba(197,160,89,.24);
         }
 
-        /* ADDRESS */
-
-        .address-container {
-            width: calc((100% - 32px) * 0.90);
-            max-width: 320px;
-            height: 48px;
-            margin: 10px auto 0;
-            padding: 0 16px;
-            background: rgba(197,160,89,.1);
-            border-radius: 18px;
-            border: 1px solid rgba(197,160,89,.5);
-            position: relative;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .address-container:hover {
-            transform: translateY(-2px);
-            background: rgba(197,160,89,.18);
-            border-color: rgba(228,194,122,.75);
-            box-shadow: 0 8px 18px rgba(0,0,0,.22);
-        }
-
-        .address-container:active {
-            transform: scale(.97);
-        }
-
-        .address-link {
-            font-size: 1.2rem;
-            color: #F8E8C4;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            flex-direction: row;
-            flex-wrap: nowrap;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            line-height: 1;
-            white-space: nowrap;
-            width: 100%;
-            height: 100%;
-        }
-
-        .address-link i {
-            font-size: 1.3rem;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            flex-shrink: 0;
-        }
-
-        .address-link span {
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-        }
-
         /* CROWN */
 
         .crest {
@@ -759,11 +717,11 @@
 
        
 
-        <!-- ADDRESS -->
+        <!-- INSTAGRAM HANDLE BUTTON -->
 
-        <div class="address-container">
-            <a href="https://www.instagram.com/dipajadhav31/" target="_blank" rel="noopener" class="address-link">
-                <i class="fab fa-instagram" style="color:#E4C27A;"></i>
+        <div class="content-padding">
+            <a href="https://www.instagram.com/dipajadhav31/" target="_blank" rel="noopener" class="btn-primary insta-btn">
+                <i class="fab fa-instagram"></i>
                 <span>@swarosjewels</span>
             </a>
         </div>
