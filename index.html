@@ -22,6 +22,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         html, body {
             overflow-x: hidden;
             width: 100%;
@@ -39,6 +43,8 @@
             min-height: 100vh;
             margin: 0;
             padding: 10px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         /* MAIN CARD */
@@ -60,6 +66,18 @@
             position: relative;
             border: 1px solid rgba(197,160,89,.5);
             margin-bottom: 20px;
+            animation: card-enter .65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes card-enter {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .card-container::after {
@@ -87,13 +105,20 @@
             color: #E4C27A;
             cursor: pointer;
             z-index: 100;
-            transition: all .3s ease;
+            transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), background-color .25s ease, box-shadow .25s ease;
             backdrop-filter: blur(8px);
             border: 1px solid #C5A059;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .share-btn-top:hover {
+            transform: translateY(-1px) scale(1.05);
+            background: rgba(197,160,89,.32);
+            box-shadow: 0 6px 14px rgba(0,0,0,.22);
         }
 
         .share-btn-top:active {
-            transform: scale(.9);
+            transform: scale(.92);
             background: rgba(197,160,89,.4);
         }
 
@@ -107,7 +132,9 @@
             position: fixed;
             bottom: 30px;
             left: 50%;
-            transform: translateX(-50%) translateY(100px);
+            transform: translateX(-50%) translateY(24px);
+            opacity: 0;
+            pointer-events: none;
             background: #35041b;
             color: #F8E8C4;
             padding: 12px 24px;
@@ -115,13 +142,14 @@
             font-size: .85rem;
             font-weight: 600;
             z-index: 1000;
-            transition: transform .3s ease;
+            transition: transform .35s cubic-bezier(0.22, 1, 0.36, 1), opacity .3s ease;
             box-shadow: 0 10px 20px rgba(0,0,0,.3);
             border: 2px solid #C5A059;
         }
 
         .copy-toast.show {
             transform: translateX(-50%) translateY(0);
+            opacity: 1;
         }
 
         .content-padding {
@@ -242,9 +270,11 @@
                 #A9823E 100%
             );
             color: #35041b;
-            width: 85%;
-            padding: 16px;
-            border-radius: 14px;
+            width: 100%;
+            max-width: 320px;
+            height: 48px;
+            padding: 0 16px;
+            border-radius: 18px;
             margin: 0 auto 12px;
             font-weight: 800;
             font-size: .9rem;
@@ -253,7 +283,7 @@
             justify-content: center;
             gap: 10px;
             position: relative;
-            transition: all .2s ease;
+            transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .25s ease, filter .25s ease;
             box-shadow: 0 6px 15px rgba(0,0,0,.25);
             text-decoration: none;
             text-transform: uppercase;
@@ -261,10 +291,37 @@
             overflow: hidden;
             border: 1px solid rgba(255,239,198,.5);
             -webkit-tap-highlight-color: transparent;
+            will-change: transform;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                105deg,
+                transparent 0%,
+                rgba(255,255,255,.32) 50%,
+                transparent 100%
+            );
+            transition: transform .55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(0,0,0,.3), 0 0 14px rgba(234,209,154,.2);
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(380%);
         }
 
         .btn-primary:active {
-            transform: scale(.96);
+            transform: scale(.97);
             filter: brightness(.95);
         }
 
@@ -334,7 +391,13 @@
         .scroller-track {
             display: inline-flex;
             gap: 12px;
-            animation: scroll 20s linear infinite;
+            padding-right: 12px;
+            will-change: transform;
+            animation: scroll 22s linear infinite;
+        }
+
+        .scroller:hover .scroller-track {
+            animation-play-state: paused;
         }
 
         @keyframes scroll {
@@ -374,6 +437,7 @@
             scrollbar-width: none;
             -webkit-overflow-scrolling: touch;
             cursor: grab;
+            scroll-behavior: auto;
         }
 
         .gallery-wrapper::-webkit-scrollbar {
@@ -402,6 +466,11 @@
             height: 100%;
             object-fit: cover;
             pointer-events: none;
+            transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.04);
         }
 
         /* SOCIAL ICONS */
@@ -413,55 +482,103 @@
             margin: 15px 0;
             position: relative;
             z-index: 10;
-           
         }
 
         .social-link {
+            position: relative;
             width: 48px;
             height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
-            /* background: linear-gradient(
-                135deg,
-                #EAD19A,
-                #C5A059
-            ); */
-             background-color: white;
+            background-color: transparent;
             border-radius: 30%;
-            color: #4A101C;
-            transition: all .2s ease;
+            color: #EAD19A;
+            transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), background-color .25s ease, box-shadow .25s ease;
             box-shadow: 0 4px 10px rgba(0,0,0,.2);
             -webkit-tap-highlight-color: transparent;
             font-size: 1.2rem;
             cursor: pointer;
-            border: 1px solid rgba(255,239,198,.5);
+            border: none;
             text-decoration: none;
         }
 
+        .social-link::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 1.5px;
+            border-radius: inherit;
+            background: linear-gradient(
+                135deg,
+                #EAD19A,
+                #C5A059
+            );
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .social-link i {
+            background: linear-gradient(
+                135deg,
+                #EAD19A,
+                #C5A059
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            background-color: rgba(197,160,89,.14);
+            box-shadow: 0 8px 18px rgba(0,0,0,.28);
+        }
+
         .social-link:active {
-            transform: scale(.9);
-            background: #EAD19A;
+            transform: scale(.92);
+            background-color: rgba(197,160,89,.24);
         }
 
         /* ADDRESS */
 
         .address-container {
-            width: 78%;
+            width: calc(100% - 32px);
+            max-width: 320px;
+            height: 48px;
             margin: 10px auto 0;
-            padding: 14px 12px;
+            padding: 0 16px;
             background: rgba(197,160,89,.1);
-            border-radius: 12px;
+            border-radius: 18px;
             border: 1px solid rgba(197,160,89,.5);
             position: relative;
             z-index: 10;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .address-container:hover {
+            transform: translateY(-2px);
+            background: rgba(197,160,89,.18);
+            border-color: rgba(228,194,122,.75);
+            box-shadow: 0 8px 18px rgba(0,0,0,.22);
+        }
+
+        .address-container:active {
+            transform: scale(.97);
         }
 
         .address-link {
-            font-size: 1.125rem;
+            font-size: 1rem;
             color: #F8E8C4;
             font-weight: 600;
             text-decoration: none;
@@ -474,6 +591,7 @@
             line-height: 1.5;
             white-space: nowrap;
             width: 100%;
+            height: 100%;
         }
 
         .address-link i {
@@ -488,6 +606,15 @@
             margin-bottom: 8px;
             position: relative;
             z-index: 10;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
 
     </style>
@@ -541,7 +668,11 @@
                 <span class="service-tag">Hair Cut</span>
                 <span class="service-tag">Bridal Makeup</span>
 
-            
+                <span class="service-tag" aria-hidden="true">Hair Spa</span>
+                <span class="service-tag" aria-hidden="true">Advance Facials</span>
+                <span class="service-tag" aria-hidden="true">Hair Treatments</span>
+                <span class="service-tag" aria-hidden="true">Hair Cut</span>
+                <span class="service-tag" aria-hidden="true">Bridal Makeup</span>
 
             </div>
 
@@ -754,112 +885,119 @@
         });
 
 
-        // GALLERY AUTO SCROLL
+        // GALLERY AUTO SCROLL (subpixel + delta-time seamless loop)
 
         const slider = document.getElementById("slider");
 
+        const originalItems = Array.from(slider.children);
+        let firstClone = null;
+        originalItems.forEach((item, idx) => {
+            const clone = item.cloneNode(true);
+            clone.setAttribute("aria-hidden", "true");
+            if (idx === 0) firstClone = clone;
+            slider.appendChild(clone);
+        });
+
         let isDown = false;
-        let startX;
-        let scrollLeft;
+        let isHovering = false;
+        let startX = 0;
+        let scrollLeft = 0;
+        let virtualScroll = slider.scrollLeft;
+        let lastTime = performance.now();
+        let resumeTimer = null;
+        const speedPxPerSec = 36;
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        let speed = 0.5;
+        const pauseBriefly = () => {
+            clearTimeout(resumeTimer);
+            resumeTimer = setTimeout(() => {
+                virtualScroll = slider.scrollLeft;
+                lastTime = performance.now();
+            }, 900);
+        };
 
-        const step = () => {
+        const step = (now) => {
+            const dt = Math.min((now - lastTime) / 1000, 0.05);
+            lastTime = now;
 
-            if (!isDown) {
-
-                slider.scrollLeft += speed;
-
-                const maxScroll =
-                    slider.scrollWidth - slider.clientWidth;
-
-                if (slider.scrollLeft >= maxScroll - 1) {
-                    slider.scrollLeft = 0;
+            if (!prefersReducedMotion && !isDown && !isHovering && firstClone) {
+                const loopWidth = firstClone.offsetLeft - originalItems[0].offsetLeft;
+                if (loopWidth > 0) {
+                    virtualScroll += speedPxPerSec * dt;
+                    if (virtualScroll >= loopWidth) {
+                        virtualScroll -= loopWidth;
+                    }
+                    slider.scrollLeft = virtualScroll;
                 }
-
+            } else {
+                virtualScroll = slider.scrollLeft;
             }
 
             requestAnimationFrame(step);
-
         };
 
         requestAnimationFrame(step);
 
+        slider.addEventListener("mouseenter", () => {
+            isHovering = true;
+        });
+
+        slider.addEventListener("mouseleave", () => {
+            isHovering = false;
+            isDown = false;
+            slider.style.cursor = "grab";
+            virtualScroll = slider.scrollLeft;
+            lastTime = performance.now();
+        });
 
         // DESKTOP DRAG
 
         slider.addEventListener("mousedown", (e) => {
-
             isDown = true;
-
             startX = e.pageX - slider.offsetLeft;
-
             scrollLeft = slider.scrollLeft;
-
             slider.style.cursor = "grabbing";
-
         });
 
-
         const stopDrag = () => {
-
+            if (!isDown) return;
             isDown = false;
-
             slider.style.cursor = "grab";
-
+            virtualScroll = slider.scrollLeft;
+            lastTime = performance.now();
         };
-
-
-        slider.addEventListener("mouseleave", stopDrag);
 
         slider.addEventListener("mouseup", stopDrag);
 
-
         slider.addEventListener("mousemove", (e) => {
-
             if (!isDown) return;
-
             e.preventDefault();
-
             const x = e.pageX - slider.offsetLeft;
-
-            const walk = 2 * (x - startX);
-
+            const walk = 1.6 * (x - startX);
             slider.scrollLeft = scrollLeft - walk;
-
+            virtualScroll = slider.scrollLeft;
         });
 
-
-        // MOBILE TOUCH
+        // MOBILE TOUCH & WHEEL
 
         slider.addEventListener("touchstart", (e) => {
-
             isDown = true;
-
             startX = e.touches[0].pageX - slider.offsetLeft;
-
             scrollLeft = slider.scrollLeft;
-
         }, { passive: true });
-
 
         slider.addEventListener("touchend", () => {
-
             isDown = false;
-
+            pauseBriefly();
         }, { passive: true });
 
-
-        slider.addEventListener("touchmove", (e) => {
-
+        slider.addEventListener("touchmove", () => {
             if (!isDown) return;
+            virtualScroll = slider.scrollLeft;
+        }, { passive: true });
 
-            const x = e.touches[0].pageX - slider.offsetLeft;
-
-            const walk = 1.5 * (x - startX);
-
-            slider.scrollLeft = scrollLeft - walk;
-
+        slider.addEventListener("wheel", () => {
+            pauseBriefly();
         }, { passive: true });
 
     </script>
