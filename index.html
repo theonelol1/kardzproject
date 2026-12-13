@@ -1,0 +1,869 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+    <title>SWAROS - Princess Beauty Makeup</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Poppins:wght@400;700;900&display=swap');
+
+        :root {
+            --royal-gold: #C5A059;
+            --deep-gold: #9E7D3A;
+            --luxury-cream: #F8E8C4;
+            --burgundy: #4A101C;
+            --text-dark: #3A3226;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+            min-height: 100%;
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
+        }
+
+        body {
+            background: #F0EAE5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px;
+        }
+
+        /* MAIN CARD */
+
+        .card-container {
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(
+            180deg,
+            #2E101F 0%,
+            #2E101F 50%,
+            #2E101F 100%
+        );
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(50, 10, 20, .25);
+            overflow: hidden;
+            padding: 25px 0 25px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(197,160,89,.5);
+            margin-bottom: 20px;
+        }
+
+        .card-container::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(197,160,89,.3);
+            border-radius: 26px;
+            pointer-events: none;
+        }
+
+        /* SHARE BUTTON */
+
+        .share-btn-top {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 42px;
+            height: 42px;
+            background: rgba(197,160,89,.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #E4C27A;
+            cursor: pointer;
+            z-index: 100;
+            transition: all .3s ease;
+            backdrop-filter: blur(8px);
+            border: 1px solid #C5A059;
+        }
+
+        .share-btn-top:active {
+            transform: scale(.9);
+            background: rgba(197,160,89,.4);
+        }
+
+        .share-btn-top i {
+            font-size: 1.1rem;
+        }
+
+        /* COPY TOAST */
+
+        .copy-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #35041b;
+            color: #F8E8C4;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: .85rem;
+            font-weight: 600;
+            z-index: 1000;
+            transition: transform .3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,.3);
+            border: 2px solid #C5A059;
+        }
+
+        .copy-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .content-padding {
+            padding: 0 16px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* PROFILE IMAGE */
+
+        .profile-image-container {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+            position: relative;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(
+                135deg,
+                #C5A059,
+                #FFF1C9,
+                #9E7D3A
+            );
+            box-shadow: 0 10px 25px rgba(0,0,0,.3);
+        }
+
+        @media (max-width: 340px) {
+            .profile-image-container {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #FFF1C9;
+        }
+
+        .status-dot {
+            width: 16px;
+            height: 16px;
+            background-color: #2ecc71;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 15px;
+            right: 8px;
+            box-shadow: 0 0 8px rgba(46,204,113,.4);
+            z-index: 2;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background-color: #2ecc71;
+            opacity: .7;
+            animation: blink-pulse 2s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes blink-pulse {
+            0% {
+                transform: scale(1);
+                opacity: .8;
+            }
+
+            70% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* NAME & TITLE */
+
+        .title-main {
+            font-family: Arial, serif;
+            color: #F8E8C4;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: .05em;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: #F8E8C4;
+            font-weight: 600;
+            font-size: .7rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            opacity: .95;
+        }
+
+        .subtitle span {
+            display: block;
+            color: #E4C27A;
+        }
+
+        /* GOLD BUTTONS */
+
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                #EAD19A 0%,
+                #C5A059 50%,
+                #A9823E 100%
+            );
+            color: #35041b;
+            width: 85%;
+            padding: 16px;
+            border-radius: 14px;
+            margin: 0 auto 12px;
+            font-weight: 800;
+            font-size: .9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            transition: all .2s ease;
+            box-shadow: 0 6px 15px rgba(0,0,0,.25);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            overflow: hidden;
+            border: 1px solid rgba(255,239,198,.5);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-primary:active {
+            transform: scale(.96);
+            filter: brightness(.95);
+        }
+
+        .btn-primary i {
+            font-size: 1.1rem;
+            color: #4A101C;
+        }
+
+        .btn-book {
+            box-shadow:
+                0 6px 15px rgba(0,0,0,.2),
+                0 0 0 1px rgba(255,215,0,.3);
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-label {
+            font-family: Poppins, sans-serif;
+            font-size: .9rem;
+            font-weight: 700;
+            color: #E4C27A;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin: 20px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,.3);
+        }
+
+        .section-label::after,
+        .section-label::before {
+            content: '';
+            height: 1px;
+            flex-grow: .1;
+            background: linear-gradient(
+                to right,
+                transparent,
+                #C5A059,
+                transparent
+            );
+        }
+
+        /* SERVICES SCROLLER */
+
+        .scroller {
+            margin: 0 0 20px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            mask-image: linear-gradient(
+                to right,
+                transparent,
+                #000 15%,
+                #000 85%,
+                transparent
+            );
+            -webkit-mask-image: linear-gradient(
+                to right,
+                transparent,
+                #000 15%,
+                #000 85%,
+                transparent
+            );
+        }
+
+        .scroller-track {
+            display: inline-flex;
+            gap: 12px;
+            animation: scroll 20s linear infinite;
+        }
+
+        @keyframes scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .service-tag {
+            color: #F8E8C4;
+            font-size: .6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            background: rgba(197,160,89,.12);
+            padding: 6px 13px;
+            border-radius: 10px;
+            border: 1px solid rgba(197,160,89,.5);
+        }
+
+        /* GALLERY */
+
+        .gallery-container {
+            position: relative;
+            padding: 5px 0 15px;
+        }
+
+        .gallery-wrapper {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 10px 20px 20px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+        }
+
+        .gallery-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-item {
+            flex: 0 0 180px;
+            aspect-ratio: 4/5;
+            border-radius: 16px;
+            overflow: hidden;
+            border: none;
+            box-shadow: none;
+            position: relative;
+            user-select: none;
+        }
+
+        @media (max-width: 360px) {
+            .gallery-item {
+                flex: 0 0 150px;
+            }
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        /* SOCIAL ICONS */
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+            position: relative;
+            z-index: 10;
+           
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* background: linear-gradient(
+                135deg,
+                #EAD19A,
+                #C5A059
+            ); */
+             background-color: white;
+            border-radius: 30%;
+            color: #4A101C;
+            transition: all .2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,.2);
+            -webkit-tap-highlight-color: transparent;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: 1px solid rgba(255,239,198,.5);
+            text-decoration: none;
+        }
+
+        .social-link:active {
+            transform: scale(.9);
+            background: #EAD19A;
+        }
+
+        /* ADDRESS */
+
+        .address-container {
+            width: 78%;
+            margin: 10px auto 0;
+            padding: 14px 12px;
+            background: rgba(197,160,89,.1);
+            border-radius: 12px;
+            border: 1px solid rgba(197,160,89,.5);
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .address-link {
+            font-size: 1.125rem;
+            color: #F8E8C4;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            line-height: 1.5;
+            white-space: nowrap;
+            width: 100%;
+        }
+
+        .address-link i {
+            flex-shrink: 0;
+        }
+
+        /* CROWN */
+
+        .crest {
+            font-size: 1.3rem;
+            color: #E4C27A;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 10;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="card-container">
+
+        <!-- SHARE BUTTON -->
+
+        <div class="share-btn-top" id="shareBtn" title="Share Page">
+            <i class="fas fa-arrow-up-from-bracket"></i>
+        </div>
+
+        <!-- CROWN -->
+
+        <div class="crest">
+            <i class="fas fa-crown"></i>
+        </div>
+
+        <div class="content-padding">
+
+            <!-- PROFILE IMAGE -->
+
+            <div class="profile-image-container">
+                <img src="images/swaros.jpg" alt="Dipali Jadhav" class="profile-image">
+                <div class="status-dot"></div>
+            </div>
+
+            <!-- PROFILE NAME -->
+
+            <h1 class="title-main">SWAROS</h1>
+
+            <div class="subtitle">
+                Princess Beauty Makeup
+                <span>Studio &amp; Institute</span>
+            </div>
+
+           
+
+        <!-- SERVICES -->
+
+        <div class="scroller">
+
+            <div class="scroller-track">
+
+                <span class="service-tag">Hair Spa</span>
+                <span class="service-tag">Advance Facials</span>
+                <span class="service-tag">Hair Treatments</span>
+                <span class="service-tag">Hair Cut</span>
+                <span class="service-tag">Bridal Makeup</span>
+
+            
+
+            </div>
+
+        </div>
+
+
+         <!-- LOCATION BUTTON -->
+
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=ST+colony+near+to+Sawarkar+school+vishrambhag+sangli" target="_blank" rel="noopener" class="btn-primary">
+
+                <i class="fas fa-location-dot"></i>
+                <span>Shop Location</span>
+
+            </a>
+
+            <!-- APPOINTMENT BUTTON -->
+
+            <a href="https://wa.me/918888801062" target="_blank" rel="noopener" class="btn-primary btn-book">
+
+                <i class="fas fa-calendar-check"></i>
+                <span>Custom Orders</span>
+
+            </a>
+
+        </div>
+
+        <!-- GALLERY HEADING -->
+
+        <div class="section-label">
+            Collection
+        </div>
+
+        <!-- GALLERY -->
+
+        <div class="gallery-container">
+
+            <div class="gallery-wrapper" id="slider">
+
+                <div class="gallery-item">
+                    <img src="f1.jpeg" alt="Work 1">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="f2.jpeg" alt="Work 2">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="f3.jpeg" alt="Work 3">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="f4.jpeg" alt="Work 4">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="f5.jpeg" alt="Work 5">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="f6.jpeg" alt="Work 6">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="f7.jpeg" alt="Work 7">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="f8.jpeg" alt="Work 8">
+                </div>
+
+            </div>
+
+        </div>
+
+       
+
+        <!-- ADDRESS -->
+
+        <div class="address-container">
+            <a href="https://www.instagram.com/dipajadhav31/" target="_blank" rel="noopener" class="address-link">
+                <i class="fab fa-instagram" style="color:#E4C27A;"></i>
+                <span>@swarosjewels</span>
+            </a>
+        </div>
+         <!-- SOCIAL MEDIA -->
+
+        <div class="social-icons">
+
+            <!-- CALL -->
+
+            <a href="tel:+918888801062" class="social-link" aria-label="Call">
+
+                <i class="fas fa-phone"></i>
+
+            </a>
+
+            <!-- INSTAGRAM -->
+
+            <a href="https://www.instagram.com/dipajadhav31/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+
+                <i class="fab fa-instagram"></i>
+
+            </a>
+
+            <!-- WHATSAPP -->
+
+            <a href="https://wa.me/918888801062" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">
+
+                <i class="fab fa-whatsapp"></i>
+
+            </a>
+
+            <!-- EMAIL -->
+
+            <a href="mailto:dipalijadhav1707@gmail.com" class="social-link" aria-label="Email">
+
+                <i class="far fa-envelope"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- COPY TOAST -->
+
+    <div id="copyToast" class="copy-toast">
+        Link copied to clipboard!
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // INSTAGRAM
+        function openInstagram() {
+            const username = "dipajadhav31";
+
+            window.location.href =
+                `instagram://user?username=${username}`;
+
+            setTimeout(() => {
+                window.open(
+                    `https://www.instagram.com/${username}`,
+                    "_blank"
+                );
+            }, 500);
+        }
+
+
+        // SHARE FUNCTIONALITY
+
+        const shareBtn = document.getElementById("shareBtn");
+        const copyToast = document.getElementById("copyToast");
+
+        shareBtn.addEventListener("click", async () => {
+
+            const shareData = {
+                title: "Dipali Jadhav - Princess Beauty Makeup",
+                text: "Check out Dipali Jadhav - Princess Beauty Makeup Studio & Institute!",
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+
+                try {
+                    await navigator.share(shareData);
+                } catch (error) {
+                    console.log("Share cancelled or failed");
+                }
+
+            } else {
+
+                try {
+
+                    await navigator.clipboard.writeText(
+                        window.location.href
+                    );
+
+                    copyToast.classList.add("show");
+
+                    setTimeout(() => {
+                        copyToast.classList.remove("show");
+                    }, 2000);
+
+                } catch (error) {
+
+                    const textarea = document.createElement("textarea");
+
+                    textarea.value = window.location.href;
+
+                    document.body.appendChild(textarea);
+
+                    textarea.select();
+
+                    document.execCommand("copy");
+
+                    document.body.removeChild(textarea);
+
+                    copyToast.classList.add("show");
+
+                    setTimeout(() => {
+                        copyToast.classList.remove("show");
+                    }, 2000);
+
+                }
+
+            }
+
+        });
+
+
+        // GALLERY AUTO SCROLL
+
+        const slider = document.getElementById("slider");
+
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        let speed = 0.5;
+
+        const step = () => {
+
+            if (!isDown) {
+
+                slider.scrollLeft += speed;
+
+                const maxScroll =
+                    slider.scrollWidth - slider.clientWidth;
+
+                if (slider.scrollLeft >= maxScroll - 1) {
+                    slider.scrollLeft = 0;
+                }
+
+            }
+
+            requestAnimationFrame(step);
+
+        };
+
+        requestAnimationFrame(step);
+
+
+        // DESKTOP DRAG
+
+        slider.addEventListener("mousedown", (e) => {
+
+            isDown = true;
+
+            startX = e.pageX - slider.offsetLeft;
+
+            scrollLeft = slider.scrollLeft;
+
+            slider.style.cursor = "grabbing";
+
+        });
+
+
+        const stopDrag = () => {
+
+            isDown = false;
+
+            slider.style.cursor = "grab";
+
+        };
+
+
+        slider.addEventListener("mouseleave", stopDrag);
+
+        slider.addEventListener("mouseup", stopDrag);
+
+
+        slider.addEventListener("mousemove", (e) => {
+
+            if (!isDown) return;
+
+            e.preventDefault();
+
+            const x = e.pageX - slider.offsetLeft;
+
+            const walk = 2 * (x - startX);
+
+            slider.scrollLeft = scrollLeft - walk;
+
+        });
+
+
+        // MOBILE TOUCH
+
+        slider.addEventListener("touchstart", (e) => {
+
+            isDown = true;
+
+            startX = e.touches[0].pageX - slider.offsetLeft;
+
+            scrollLeft = slider.scrollLeft;
+
+        }, { passive: true });
+
+
+        slider.addEventListener("touchend", () => {
+
+            isDown = false;
+
+        }, { passive: true });
+
+
+        slider.addEventListener("touchmove", (e) => {
+
+            if (!isDown) return;
+
+            const x = e.touches[0].pageX - slider.offsetLeft;
+
+            const walk = 1.5 * (x - startX);
+
+            slider.scrollLeft = scrollLeft - walk;
+
+        }, { passive: true });
+
+    </script>
+
+
+
+</body></html>
